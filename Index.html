@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Somalia Live Clock</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; min-height: 100%;
+    margin: 0; padding: 0; background: #080808;
+    overflow: hidden;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .clock-screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding:
+      max(24px, env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(18px, env(safe-area-inset-left));
+    background:
+      radial-gradient(ellipse at center, rgba(255,204,0,.09), transparent 58%),
+      linear-gradient(145deg, #171717, #050505 72%);
+    border: 2px solid rgba(255,204,0,.55);
+  }
+  .location {
+    color: #ffcc00; font-size: clamp(13px, 3.5vw, 18px);
+    font-weight: 800; letter-spacing: clamp(2px, .8vw, 5px);
+    text-transform: uppercase;
+  }
+  .time {
+    width: 100%;
+    margin: clamp(24px, 7vh, 58px) 0 18px;
+    color: #ffcc00;
+    font-size: clamp(52px, 17vw, 128px);
+    font-weight: 800; letter-spacing: clamp(0px, .5vw, 4px);
+    line-height: 1; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 28px rgba(255,204,0,.2);
+  }
+  .date {
+    color: #f2f2f2;
+    font-size: clamp(15px, 4vw, 22px);
+  }
+  .zone {
+    margin-top: clamp(24px, 6vh, 46px);
+    padding: 10px 22px;
+    border: 1px solid rgba(255,204,0,.65);
+    border-radius: 999px;
+    color: #ffcc00; font-size: 13px;
+    font-weight: 700; letter-spacing: 3px;
+  }
+  .credit {
+    margin-top: auto;
+    padding-top: 24px;
+    color: #aaa; font-size: clamp(11px, 2.8vw, 14px);
+    letter-spacing: .4px;
+  }
+  .credit strong { color: #ffcc00; font-weight: 700; }
+</style>
+</head>
+<body>
+  <main class="clock-screen">
+    <div class="location">🇸🇴 Somalia · Mogadishu</div>
+    <div class="time" id="clock">00:00:00</div>
+    <div class="date" id="date">Loading date…</div>
+    <div class="zone">UTC +3</div>
+    <div class="credit">Developed by <strong>Eng. Shafie Ali Osman</strong></div>
+  </main>
+<script>
+  const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Mogadishu',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hourCycle: 'h23'
+  });
+  const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Mogadishu',
+    weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+  });
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent = timeFormatter.format(now);
+    document.getElementById('date').textContent = dateFormatter.format(now);
+  }
+  updateClock();
+  setInterval(updateClock, 250);
+</script>
+</body>
+</html>
